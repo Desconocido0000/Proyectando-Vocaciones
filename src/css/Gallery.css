@@ -1,0 +1,156 @@
+/* src/components/Gallery.css */
+
+:root {
+  --primary: #6c63ff;
+  --text-dark: #1a1a1a;
+  --text-gray: #555;
+  --bg-light: #f9f9f9;
+}
+
+.gallery-section {
+  width: 100%;
+  padding: 0; /* Cero padding, pegado a los bordes */
+  margin: 0;
+  overflow-x: hidden; /* Evita scroll horizontal */
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.gallery-header {
+  text-align: center;
+  padding: 80px 20px; /* Espacio solo para el título principal */
+  background: #fff;
+}
+
+.gallery-header h2 {
+  font-size: 3.5rem; /* Título gigante */
+  margin: 0;
+  color: var(--text-dark);
+}
+
+/* --- FILA DE EDICIÓN (Split Screen) --- */
+.edition-row {
+  display: flex; /* Pone imagen y texto lado a lado */
+  width: 100%;
+  min-height: 80vh; /* Ocupa al menos el 80% de la altura de la pantalla */
+  background-color: #fff;
+}
+
+/* Para alternar colores de fondo en el texto y dar ritmo visual */
+.edition-row:nth-child(even) .text-column {
+  background-color: #f4f4fc; /* Un lila/gris muy suave */
+}
+
+/* --- COLUMNAS --- */
+
+/* Columna de IMAGEN (Carrusel) */
+.image-column {
+  width: 50%; /* Ocupa exactamente la mitad */
+  position: relative;
+  /* El carrusel dentro se estirará automáticamente */
+}
+
+/* Columna de TEXTO */
+.text-column {
+  width: 50%; /* Ocupa la otra mitad */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Centra el texto verticalmente */
+  padding: 0 8%; /* Mucho padding interno para que el texto respire */
+  box-sizing: border-box;
+}
+
+/* --- TIPOGRAFÍA Y DETALLES --- */
+.version-tag {
+  font-size: 5rem; /* Número gigante de fondo */
+  font-weight: 900;
+  color: rgba(108, 99, 255, 0.1); /* Muy transparente */
+  line-height: 1;
+  margin-bottom: -20px; /* Superposición ligera */
+  display: block;
+}
+
+.edition-content-wrapper {
+  position: relative; /* Para que quede encima del número gigante */
+  z-index: 2;
+}
+
+.edition-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.badge-year {
+  font-size: 1rem;
+  background: var(--primary);
+  color: #fff;
+  padding: 5px 15px;
+  border-radius: 50px;
+  font-weight: 600;
+}
+
+.edition-desc {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--text-gray);
+  margin-bottom: 30px;
+  max-width: 600px;
+}
+
+.features-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.feature-pill {
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s;
+}
+
+.feature-pill:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* --- LÓGICA DE ALTERNANCIA --- */
+
+/* Cuando sea "reverse", cambiamos el orden visual */
+.edition-row.reverse {
+  flex-direction: row-reverse;
+}
+
+/* --- RESPONSIVE (MÓVIL) --- */
+@media (max-width: 1024px) {
+  .edition-row, .edition-row.reverse {
+    flex-direction: column-reverse; /* Primero imagen (arriba), luego texto (abajo) */
+    height: auto;
+    min-height: auto;
+  }
+
+  .image-column, .text-column {
+    width: 100%;
+    height: auto;
+  }
+
+  .image-column {
+    height: 400px; /* Altura fija en móvil */
+  }
+
+  .text-column {
+    padding: 60px 30px;
+  }
+  
+  .version-tag {
+    font-size: 4rem;
+  }
+}

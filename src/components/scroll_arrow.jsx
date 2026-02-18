@@ -1,3 +1,4 @@
+// eslint-disable-next-line no-unused-vars
 import { motion } from 'framer-motion';
 import { FaArrowDown } from 'react-icons/fa'; // Instala: npm i react-icons
 

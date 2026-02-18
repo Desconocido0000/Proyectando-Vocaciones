@@ -3,12 +3,9 @@ import Header from './components/header';
 import Footer from './components/footer';
 import Home from './pages/home';
 import Carreras from './pages/carrerras';
-import Galeria from './pages/galeria';
 import Edicion from './pages/ediciones';
 import Organizadores from './pages/organizadores';
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+import Gallery from './pages/Gallery'; 
 import './App.css'
 
 function App() {
@@ -19,7 +16,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/home" element={<Home />} />
         <Route path="/carreras" element={<Carreras />} />
-        <Route path="/galeria" element={<Galeria />} />
+        <Route path="/galeria" element={<Gallery />} />
         <Route path="/organizadores" element={<Organizadores />} />
         <Route path="/ediciones/:version" element={<Edicion />} />
       </Routes>
